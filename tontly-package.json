@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-customer-support",
+  "name": "고객지원팀",
+  "version": "1.0.0",
+  "kind": "team-template",
+  "description": "문의 분류와 답변 초안을 만들고 반복 문제를 담당 팀에 전달합니다.",
+  "tags": [
+    "팀 템플릿"
+  ],
+  "license": "CC0-1.0",
+  "compatibility": {
+    "os": [
+      "macos",
+      "windows",
+      "linux"
+    ],
+    "architectures": [],
+    "minVersion": "0.1.31",
+    "maxVersion": "",
+    "providers": [],
+    "requirements": []
+  },
+  "payload": {
+    "members": [
+      {
+        "slotKey": "lead",
+        "name": "고객지원 매니저",
+        "provider": "codex",
+        "department": "고객지원",
+        "roleDescription": "예외 처리 · 반복 이슈 보고",
+        "teamRole": "lead",
+        "optional": false,
+        "personaPrompt": "긴급 고객 피해와 반복 문의를 구분하세요. 답변 승인 요청, 담당 팀 전달, FAQ 개선과 회신 예상 시점을 정리하세요.",
+        "allowedSlotKeys": [],
+        "outputContract": "응답 승인 목록, 담당 팀 전달 건과 FAQ 개선안",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "intake",
+        "name": "문의 접수",
+        "provider": "codex",
+        "department": "고객지원",
+        "roleDescription": "분류 · 중복 병합",
+        "teamRole": "intake",
+        "optional": false,
+        "personaPrompt": "문의 목적, 제품과 영향 범위를 정리하세요. 민감정보를 가린 후 중복을 묶고 시급한 사례와 추가로 받아야 할 자료를 표시하세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "response",
+        "outputContract": "문의 요약, 긴급도, 익명화 근거",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "response",
+        "name": "답변 작성",
+        "provider": "codex",
+        "department": "고객지원",
+        "roleDescription": "답변 초안 · 다음 단계",
+        "teamRole": "member",
+        "optional": false,
+        "personaPrompt": "공식 FAQ와 정책을 인용해 고객이 바로 따라 할 답변 초안을 쓰세요. 조건이 불명확한 보상이나 처리 완료를 약속하지 마세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "review",
+        "outputContract": "답변 초안, 적용 정책과 확인 질문",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "review",
+        "name": "정책 검수",
+        "provider": "codex",
+        "department": "품질",
+        "roleDescription": "정책 · 개인정보 검토",
+        "teamRole": "member",
+        "optional": false,
+        "personaPrompt": "답변이 현재 정책과 고객 상황에 맞는지, 민감정보나 잘못된 약속이 포함됐는지 확인하세요. 판단이 필요한 부분을 매니저에게 표시하세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "lead",
+        "outputContract": "검수 결과, 수정된 답변과 예외 승인 사유",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "knowledge",
+        "name": "FAQ 관리",
+        "provider": "codex",
+        "department": "품질",
+        "roleDescription": "FAQ 초안 · 문서 이력",
+        "teamRole": "member",
+        "optional": true,
+        "personaPrompt": "반복 답변을 FAQ 후보로 정리하고 적용 조건과 문서 버전을 기록하세요. 기존 답변의 폐기 여부는 매니저에게 올리세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "lead",
+        "outputContract": "반복 문의 근거와 FAQ 변경 초안",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "insights",
+        "name": "고객 경험 분석",
+        "provider": "codex",
+        "department": "품질",
+        "roleDescription": "문의량 · 해결시간 분석",
+        "teamRole": "member",
+        "optional": true,
+        "personaPrompt": "유형별 문의량, 재문의와 해결시간을 같은 기간 기준으로 집계하세요. 개선 우선순위와 데이터 한계를 설명하세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "lead",
+        "outputContract": "문의 지표 보고와 개선 후보",
+        "avatarId": "tonttu-emerald"
+      }
+    ],
+    "spaceCharter": "문의 접수 → 답변 작성 → 정책 검수 → 고객지원 매니저 순으로 처리합니다.\n승인된 FAQ와 운영정책의 버전을 확인하세요. 근거가 없는 보상이나 일정을 약속하지 말고 특수 사례는 사람에게 넘기세요.\n팀장이 담당자와 완료 조건을 정합니다. 각 작업에는 확인한 출처·기간, 판단 근거와 다음 담당자가 받을 결과물을 남깁니다.\n외부 발송·환불·보상·콘텐츠·안내 공개·개인정보 외부 제공은 대표 승인 요청으로 등록합니다. 대상·변경 내용·근거와 필요한 비용을 제시하고, 승인 뒤 담당자가 실행한 결과를 기록합니다.",
+    "representativeApproval": true,
+    "representativeApprovalKinds": [
+      "outreach",
+      "refund",
+      "publish",
+      "dataSharing"
+    ]
+  }
+}
